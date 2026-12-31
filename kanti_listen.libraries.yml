@@ -1,0 +1,10 @@
+player:
+  version: 1.0.1
+  css:
+    component:
+      js/style.css: {}
+  js:
+    js/view.js: {}
+    js/drupal.js: {}
+  dependencies:
+    - core/drupal

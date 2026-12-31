@@ -1,0 +1,8 @@
+{
+  "name": "drupal/kanti_listen",
+  "type": "drupal-module",
+  "description": "A Listen button for your pages. A small English voice reads them aloud in the visitor's browser.",
+  "license": "GPL-2.0-or-later",
+  "homepage": "https://kantiai.com/?utm_source=drupal&utm_medium=listing",
+  "require": { "drupal/core": "^10.3 || ^11 || ^12" }
+}

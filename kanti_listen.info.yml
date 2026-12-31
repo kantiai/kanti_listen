@@ -1,0 +1,8 @@
+name: Kanti Listen
+type: module
+description: 'A Listen button for your pages. A small English voice reads them aloud in the visitor''s browser. No API key, no monthly fee.'
+package: Accessibility
+core_version_requirement: ^10.3 || ^11 || ^12
+dependencies:
+  - drupal:block
+version: 1.0.1

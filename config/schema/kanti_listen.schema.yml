@@ -1,0 +1,10 @@
+block.settings.kanti_listen:
+  type: block_settings
+  label: 'Listen button'
+  mapping:
+    button:
+      type: label
+      label: 'Text on the button'
+    selector:
+      type: string
+      label: 'What is read'

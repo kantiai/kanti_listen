@@ -15,7 +15,7 @@ jobs:
           composer create-project -n --no-progress "drupal/recommended-project:${{ matrix.drupal }}" site 2>&1 | tail -25; cd site
           mkdir -p web/modules/contrib; unzip -q ../out/kanti_listen-1.0.1.zip -d web/modules/contrib
           (cd web; php core/scripts/drupal install standard | tail -3); php ../test/page.php $PWD/web
-          php -S 127.0.0.1:8080 -t web web/.ht.router.php > ../server.log 2>&1 & sleep 3
+          (cd web; exec php -S 127.0.0.1:8080 .ht.router.php > ../../server.log 2>&1) & sleep 3
           cd ..; pip install -q playwright; python -m playwright install --with-deps chromium firefox > /dev/null
           python test/in_browser.py http://127.0.0.1:8080/node/1 out/page.png "Two cups of tea. Your tea is ready. The cup is hot. First point. Second point."
       - uses: actions/upload-artifact@v4

@@ -19,8 +19,12 @@ if (!\Drupal\node\Entity\NodeType::load('article')) {
 }
 $body = '<p>Your tea is ready.<br>The <em>cup</em> is hot.</p><pre>do not read this code</pre><ul><li>First point.</li><li>Second point.</li></ul>';
 $node = Node::create(['type' => 'article', 'title' => 'Two cups of tea.', 'status' => 1]);
-if ($node->hasField('body')) {
-  $node->set('body', ['value' => $body, 'format' => 'full_html']);
+foreach ($node->getFieldDefinitions() as $name => $field) {
+  if (in_array($field->getType(), ['text_with_summary', 'text_long'])) {
+    $node->set($name, ['value' => $body, 'format' => 'full_html']);
+    print "the text is in $name\n";
+    break;
+  }
 }
 $node->save();
 $theme = \Drupal::config('system.theme')->get('default');

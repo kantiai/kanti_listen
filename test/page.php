@@ -1,7 +1,18 @@
 <?php
-// One article, and the block above the text. Run with drush php:script.
+// php page.php WEB_ROOT: turns the module on, writes one article and places the block above it.
 use Drupal\block\Entity\Block;
+use Drupal\Core\DrupalKernel;
 use Drupal\node\Entity\Node;
+use Symfony\Component\HttpFoundation\Request;
+
+chdir($argv[1]);
+$autoload = require $argv[1] . '/autoload.php';
+$request = Request::create('http://127.0.0.1:8080/');
+$kernel = DrupalKernel::createFromRequest($request, $autoload, 'prod');
+$kernel->boot();
+$kernel->preHandle($request);
+print 'Drupal ' . \Drupal::VERSION . "\n";
+\Drupal::service('module_installer')->install(['kanti_listen']);
 
 if (!\Drupal\node\Entity\NodeType::load('article')) {
   \Drupal\node\Entity\NodeType::create(['type' => 'article', 'name' => 'Article'])->save();

@@ -9,12 +9,7 @@ Add one block, and a Listen button reads the page aloud in your visitor's browse
 ## Start
 
 1. Download `kanti_listen-1.0.1.zip` from the [latest release](https://github.com/kantiai/kanti_listen/releases/latest) and unpack it in `web/modules/contrib`.
-2. Turn it on:
-
-   ```sh
-   drush en kanti_listen
-   ```
-
+2. Open **Extend** and turn on **Kanti Listen**, or run `drush en kanti_listen`.
 3. Open **Structure, Block layout** and place **Listen button (Kanti)** in the Content region.
 
 ## Why this one

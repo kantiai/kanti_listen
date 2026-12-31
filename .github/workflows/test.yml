@@ -12,10 +12,9 @@ jobs:
         with: { php-version: "${{ matrix.drupal == '^12' && '8.5' || '8.3' }}", extensions: "gd, pdo_sqlite" }
       - run: |
           mkdir -p out/kanti_listen; cp -R *.yml composer.json src js config LICENSE NOTICE CMUDICT-LICENSE LICENSE-VOICE README.md out/kanti_listen/ 2>/dev/null || true; (cd out; zip -qr kanti_listen-1.0.1.zip kanti_listen)
-          composer create-project -n -q "drupal/recommended-project:${{ matrix.drupal }}" site; cd site; composer require -n -q drush/drush
+          composer create-project -n --no-progress "drupal/recommended-project:${{ matrix.drupal }}" site 2>&1 | tail -25; cd site
           mkdir -p web/modules/contrib; unzip -q ../out/kanti_listen-1.0.1.zip -d web/modules/contrib
-          vendor/bin/drush si standard --db-url=sqlite://sites/default/files/.ht.sqlite --account-pass=pass -y -q; vendor/bin/drush en kanti_listen -y; vendor/bin/drush status --field=drupal-version
-          vendor/bin/drush php:script $PWD/../test/page.php
+          (cd web; php core/scripts/drupal install standard | tail -3); php ../test/page.php $PWD/web
           php -S 127.0.0.1:8080 -t web web/.ht.router.php > ../server.log 2>&1 & sleep 3
           cd ..; pip install -q playwright; python -m playwright install --with-deps chromium firefox > /dev/null
           python test/in_browser.py http://127.0.0.1:8080/node/1 out/page.png "Two cups of tea. Your tea is ready. The cup is hot. First point. Second point."

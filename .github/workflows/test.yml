@@ -30,9 +30,10 @@ jobs:
         with: { php-version: "${{ matrix.drupal == '^12' && '8.5' || '8.3' }}", extensions: "gd, pdo_sqlite" }
       - run: |
           composer validate --no-check-publish
-          composer create-project -n -q --no-install "drupal/recommended-project:${{ matrix.drupal }}" site; cd site
-          composer config -n allow-plugins true; composer config -n minimum-stability beta
-          composer require -n -q --dev -W "drupal/core-dev:${{ matrix.drupal }}"; composer show drupal/core drupal/coder phpstan/phpstan-deprecation-rules 2>/dev/null | head -4; composer show drupal/coder | grep versions
+          composer create-project -n --no-progress "drupal/recommended-project:${{ matrix.drupal }}" site 2>&1 | tail -3; cd site
+          V=$(composer show drupal/core | sed -n 's/^versions : \* //p'); echo "Drupal $V"; composer config -n allow-plugins true
+          composer require -n --no-progress --dev -W "drupal/core-dev:$V" > ../composer.log 2>&1 || { cat ../composer.log; exit 1; }
+          composer show | grep -E "drupal/coder|phpstan" | cut -c1-70
           mkdir -p web/modules/contrib; cp -R .. /tmp/kanti_listen; rm -rf /tmp/kanti_listen/site /tmp/kanti_listen/.git; mv /tmp/kanti_listen web/modules/contrib/
           vendor/bin/phpcs -s --standard=Drupal,DrupalPractice --extensions=php,module,inc,install,info,yml,css --ignore=test,.github web/modules/contrib/kanti_listen
           printf 'includes:\n  - vendor/mglaman/phpstan-drupal/extension.neon\n  - vendor/phpstan/phpstan-deprecation-rules/rules.neon\nparameters:\n  level: 5\n  paths: [web/modules/contrib/kanti_listen/src]\n  drupal: { drupal_root: web }\n' > p.neon

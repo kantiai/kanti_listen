@@ -105,7 +105,12 @@ final class ListenBlock extends BlockBase implements ContainerFactoryPluginInter
         '#type' => 'html_tag',
         '#tag' => 'button',
         '#value' => $this->t('Stop'),
-        '#attributes' => ['type' => 'button', 'class' => ['kanti-listen-btn', 'kanti-listen-stop'], 'data-kanti-stop' => TRUE, 'hidden' => TRUE],
+        '#attributes' => [
+          'type' => 'button',
+          'class' => ['kanti-listen-btn', 'kanti-listen-stop'],
+          'data-kanti-stop' => TRUE,
+          'hidden' => TRUE,
+        ],
       ],
       'status' => [
         '#type' => 'html_tag',

@@ -22,7 +22,7 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 )]
 final class ListenBlock extends BlockBase implements ContainerFactoryPluginInterface {
 
-  public function __construct(array $configuration, $plugin_id, $plugin_definition, private readonly ModuleExtensionList $modules) {
+  public function __construct(array $configuration, $plugin_id, $plugin_definition, protected ModuleExtensionList $modules) {
     parent::__construct($configuration, $plugin_id, $plugin_definition);
   }
 

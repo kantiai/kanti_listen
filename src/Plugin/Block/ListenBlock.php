@@ -74,8 +74,8 @@ final class ListenBlock extends BlockBase implements ContainerFactoryPluginInter
   public function build(): array {
     $files = base_path() . $this->modules->getPath('kanti_listen') . '/js/';
     $data = [
-      'wasm' => $files . 'kanti.wasm?v=1.0.4',
-      'worker' => $files . 'worker.js?v=1.0.4',
+      'wasm' => $files . 'kanti.wasm?v=1.0.5',
+      'worker' => $files . 'worker.js?v=1.0.5',
       'selector' => $this->configuration['selector'],
       'skip' => 'form.user-login-form ~ *, #user-login-form ~ *, .node__meta, .node__submitted, .breadcrumb, .tabs, .links, .comments, .comment-wrapper',
       'pause' => $this->t('Pause'),

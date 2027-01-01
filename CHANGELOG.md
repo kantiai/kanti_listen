@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.5 (1 January 2027)
+
+- **One licence for the whole package.** Kanti AI now also offers the copy of the Kanti Tiny engine and voice in this package under the GPL, version 2 or later. Apache-2.0 stays valid beside it.
+- **The source of the voice files is here too,** in `source`, with the script that builds them.
+- **Without the code from warp-tts.** It is under Apache-2.0, and Drupal.org takes only code under the GPL, version 2 or later. The fast file is now built from our own C code. In our test on a Mac it makes speech 20 times faster than you hear it, about a third of the speed of 1.0.4. It is also smaller: 308 KB instead of 357 KB.
+- Every line is read as in 1.0.4, and the sound is the same, sample for sample.
+
 ## 1.0.4 (1 January 2027)
 
 The voice is now [Kanti Tiny 1.0.4](https://github.com/kantiai/kanti-tts/blob/main/CHANGELOG.md).

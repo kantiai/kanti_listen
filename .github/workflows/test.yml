@@ -11,9 +11,9 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with: { php-version: "${{ matrix.drupal == '^12' && '8.5' || '8.3' }}", extensions: "gd, pdo_sqlite" }
       - run: |
-          mkdir -p out/kanti_listen; cp -R *.yml composer.json src js config LICENSE NOTICE CMUDICT-LICENSE LICENSE-VOICE README.md out/kanti_listen/ 2>/dev/null || true; (cd out; zip -qr kanti_listen-1.0.4.zip kanti_listen)
+          mkdir -p out/kanti_listen; cp -R *.yml composer.json src js config source LICENSE NOTICE CMUDICT-LICENSE LICENSE-VOICE README.md CHANGELOG.md out/kanti_listen/; echo 'version: 1.0.5' >> out/kanti_listen/kanti_listen.info.yml; (cd out; zip -qr kanti_listen-1.0.5.zip kanti_listen)
           composer create-project -n --no-progress "drupal/recommended-project:${{ matrix.drupal }}" site 2>&1 | tail -25; cd site
-          mkdir -p web/modules/contrib; unzip -q ../out/kanti_listen-1.0.4.zip -d web/modules/contrib
+          mkdir -p web/modules/contrib; unzip -q ../out/kanti_listen-1.0.5.zip -d web/modules/contrib
           (cd web; php core/scripts/drupal install standard | tail -3); php ../test/page.php $PWD/web
           (cd web; exec php -S 127.0.0.1:8080 .ht.router.php > ../../server.log 2>&1) & sleep 3
           cd ..; pip install -q playwright; python -m playwright install --with-deps chromium firefox > /dev/null
@@ -21,13 +21,31 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "drupal-${{ strategy.job-index }}", path: "out/*.png\nout/*.zip\nserver.log" }
+  checks: # Drupal's own coding standard, and the use of old functions on each Drupal.
+    strategy: { matrix: { drupal: ["^10", "^11", "^12"] }, fail-fast: false }
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: "${{ matrix.drupal == '^12' && '8.5' || '8.3' }}", extensions: "gd, pdo_sqlite" }
+      - run: |
+          composer validate --no-check-publish
+          composer create-project -n -q --no-install "drupal/recommended-project:${{ matrix.drupal }}" site; cd site
+          composer config -n allow-plugins true; composer config -n minimum-stability beta
+          composer require -n -q --dev -W "drupal/core-dev:${{ matrix.drupal }}"; composer show drupal/core drupal/coder phpstan/phpstan-deprecation-rules 2>/dev/null | head -4; composer show drupal/coder | grep versions
+          mkdir -p web/modules/contrib; cp -R .. /tmp/kanti_listen; rm -rf /tmp/kanti_listen/site /tmp/kanti_listen/.git; mv /tmp/kanti_listen web/modules/contrib/
+          vendor/bin/phpcs -s --standard=Drupal,DrupalPractice --extensions=php,module,inc,install,info,yml,css --ignore=test,.github web/modules/contrib/kanti_listen
+          printf 'includes:\n  - vendor/mglaman/phpstan-drupal/extension.neon\n  - vendor/phpstan/phpstan-deprecation-rules/rules.neon\nparameters:\n  level: 5\n  paths: [web/modules/contrib/kanti_listen/src]\n  drupal: { drupal_root: web }\n' > p.neon
+          grep -q phpstan/extension-installer composer.lock && printf 'parameters:\n  level: 5\n  paths: [web/modules/contrib/kanti_listen/src]\n  drupal: { drupal_root: web }\n' > p.neon
+          vendor/bin/phpstan analyse -c p.neon --no-progress --memory-limit=2G
   release: # The file that the tests above have just used.
     if: github.ref_type == 'tag'
-    needs: test
+    needs: [test, checks]
     runs-on: ubuntu-24.04
     permissions: { contents: write }
     steps:
       - uses: actions/download-artifact@v4
         with: { name: drupal-2, path: files }
-      - run: gh release create $GITHUB_REF_NAME files/out/*.zip --repo $GITHUB_REPOSITORY --title "Kanti Listen for Drupal" --notes "Ranges, timers, page counts and fractions are read right. Unpack it in modules/contrib, enable Kanti Listen, place the block."
+      - run: cd files/out && sha256sum *.zip | tee SHA256SUMS
+      - run: gh release create $GITHUB_REF_NAME files/out/*.zip files/out/SHA256SUMS --repo $GITHUB_REPOSITORY --title "Kanti Listen for Drupal" --notes "The whole package is now under the GPL, version 2 or later, with the source of the voice files. Reading and sound are the same as in 1.0.4. Unpack it in modules/contrib, enable Kanti Listen, place the block."
         env: { GH_TOKEN: "${{ github.token }}" }

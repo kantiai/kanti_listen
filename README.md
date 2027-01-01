@@ -8,13 +8,13 @@ Add one block, and a Listen button reads the page aloud in your visitor's browse
 
 ## Start
 
-1. Download `kanti_listen-1.0.1.zip` from the [latest release](https://github.com/kantiai/kanti_listen/releases/latest) and unpack it in `web/modules/contrib`.
+1. Download `kanti_listen-1.0.2.zip` from the [latest release](https://github.com/kantiai/kanti_listen/releases/latest) and unpack it in `web/modules/contrib`.
 2. Open **Extend** and turn on **Kanti Listen**, or run `drush en kanti_listen`.
 3. Open **Structure, Block layout** and place **Listen button (Kanti)** in the Content region.
 
 ## Why this one
 
-- The voice and its engine are one file of 262 KB on your own site. It loads only when somebody presses the button.
+- The voice and its engine are one file of 355 KB on your own site. It loads only when somebody presses the button.
 - Your server does no work and stores no audio files. Your text goes to nobody.
 - Listeners can pause, continue and stop, also with the keyboard. Screen readers are told what happens.
 - Menus, forms and code are left out.

@@ -11,9 +11,9 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with: { php-version: "${{ matrix.drupal == '^12' && '8.5' || '8.3' }}", extensions: "gd, pdo_sqlite" }
       - run: |
-          mkdir -p out/kanti_listen; cp -R *.yml composer.json src js config LICENSE NOTICE CMUDICT-LICENSE LICENSE-VOICE README.md out/kanti_listen/ 2>/dev/null || true; (cd out; zip -qr kanti_listen-1.0.2.zip kanti_listen)
+          mkdir -p out/kanti_listen; cp -R *.yml composer.json src js config LICENSE NOTICE CMUDICT-LICENSE LICENSE-VOICE README.md out/kanti_listen/ 2>/dev/null || true; (cd out; zip -qr kanti_listen-1.0.4.zip kanti_listen)
           composer create-project -n --no-progress "drupal/recommended-project:${{ matrix.drupal }}" site 2>&1 | tail -25; cd site
-          mkdir -p web/modules/contrib; unzip -q ../out/kanti_listen-1.0.2.zip -d web/modules/contrib
+          mkdir -p web/modules/contrib; unzip -q ../out/kanti_listen-1.0.4.zip -d web/modules/contrib
           (cd web; php core/scripts/drupal install standard | tail -3); php ../test/page.php $PWD/web
           (cd web; exec php -S 127.0.0.1:8080 .ht.router.php > ../../server.log 2>&1) & sleep 3
           cd ..; pip install -q playwright; python -m playwright install --with-deps chromium firefox > /dev/null
@@ -29,5 +29,5 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with: { name: drupal-2, path: files }
-      - run: gh release create $GITHUB_REF_NAME files/out/*.zip --repo $GITHUB_REPOSITORY --title "Kanti Listen for Drupal" --notes "Much faster in today's browsers, and dates, times, prices, units and web addresses are read better. Unpack it in modules/contrib, enable Kanti Listen, place the block."
+      - run: gh release create $GITHUB_REF_NAME files/out/*.zip --repo $GITHUB_REPOSITORY --title "Kanti Listen for Drupal" --notes "Ranges, timers, page counts and fractions are read right. Unpack it in modules/contrib, enable Kanti Listen, place the block."
         env: { GH_TOKEN: "${{ github.token }}" }

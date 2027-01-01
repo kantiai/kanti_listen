@@ -5,4 +5,4 @@ package: Accessibility
 core_version_requirement: ^10.3 || ^11 || ^12
 dependencies:
   - drupal:block
-version: 1.0.2
+version: 1.0.4

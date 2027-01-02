@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 (3 January 2027)
+
+The voice is now [Kanti Tiny 1.1.1](https://github.com/kantiai/kanti-tts/blob/main/CHANGELOG.md).
+
+- **Much faster.** In our test on an Apple M4 the voice makes speech 114 times as fast as you hear it. With 1.0.5 it was 31 times. It needs 1.9 MB of memory for that, 0.9 MB more than before.
+- The voice has not changed. The 50 reference sentences give the same samples as before.
+
 ## 1.0.5 (1 January 2027)
 
 - **One licence for the whole package.** Kanti AI now also offers the copy of the Kanti Tiny engine and voice in this package under the GPL, version 2 or later. Apache-2.0 stays valid beside it.

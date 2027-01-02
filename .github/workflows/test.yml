@@ -11,9 +11,9 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with: { php-version: "${{ matrix.drupal == '^12' && '8.5' || '8.3' }}", extensions: "gd, pdo_sqlite" }
       - run: |
-          mkdir -p out/kanti_listen; cp -R *.yml composer.json src js config source LICENSE NOTICE CMUDICT-LICENSE LICENSE-VOICE README.md CHANGELOG.md out/kanti_listen/; echo 'version: 1.0.5' >> out/kanti_listen/kanti_listen.info.yml; (cd out; zip -qr kanti_listen-1.0.5.zip kanti_listen)
+          mkdir -p out/kanti_listen; cp -R *.yml composer.json src js config source LICENSE NOTICE CMUDICT-LICENSE LICENSE-VOICE README.md CHANGELOG.md out/kanti_listen/; echo 'version: 1.1.0' >> out/kanti_listen/kanti_listen.info.yml; (cd out; zip -qr kanti_listen-1.1.0.zip kanti_listen)
           composer create-project -n --no-progress "drupal/recommended-project:${{ matrix.drupal }}" site 2>&1 | tail -25; cd site
-          mkdir -p web/modules/contrib; unzip -q ../out/kanti_listen-1.0.5.zip -d web/modules/contrib
+          mkdir -p web/modules/contrib; unzip -q ../out/kanti_listen-1.1.0.zip -d web/modules/contrib
           (cd web; php core/scripts/drupal install standard | tail -3); php ../test/page.php $PWD/web
           (cd web; exec php -S 127.0.0.1:8080 .ht.router.php > ../../server.log 2>&1) & sleep 3
           cd ..; pip install -q playwright; python -m playwright install --with-deps chromium firefox > /dev/null
@@ -49,5 +49,5 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: drupal-2, path: files }
       - run: cd files/out && sha256sum *.zip | tee SHA256SUMS
-      - run: gh release create $GITHUB_REF_NAME files/out/*.zip files/out/SHA256SUMS --repo $GITHUB_REPOSITORY --title "Kanti Listen for Drupal" --notes "The whole package is now under the GPL, version 2 or later, with the source of the voice files. Reading and sound are the same as in 1.0.4. Unpack it in modules/contrib, enable Kanti Listen, place the block."
+      - run: gh release create $GITHUB_REF_NAME files/out/*.zip files/out/SHA256SUMS --repo $GITHUB_REPOSITORY --title "Kanti Listen for Drupal" --notes "The same voice, made several times faster. Unpack it in modules/contrib, enable Kanti Listen, place the block."
         env: { GH_TOKEN: "${{ github.token }}" }
